@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="MangaFlow" default="jar" basedir=".">
+
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="main.class" value="com.mangaflow.Main"/>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${src.dir}"
+               destdir="${classes.dir}"
+               includeantruntime="false"
+               release="17"
+               encoding="UTF-8"
+               debug="true">
+            <compilerarg value="-Xlint:unchecked"/>
+        </javac>
+    </target>
+
+    <target name="jar" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.dir}/MangaFlow.jar" basedir="${classes.dir}">
+            <exclude name="com/mangaflow/test/**"/>
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="run" depends="jar">
+        <java jar="${dist.dir}/MangaFlow.jar" fork="true"/>
+    </target>
+
+    <target name="test" depends="compile">
+        <java classname="com.mangaflow.test.ServiceTestRunner"
+              classpath="${classes.dir}"
+              fork="true"
+              failonerror="true"/>
+    </target>
+
+    <target name="seed" depends="compile">
+        <java classname="${main.class}" classpath="${classes.dir}" fork="true"
+              failonerror="true">
+            <arg value="--seed-only"/>
+        </java>
+    </target>
+
+    <target name="smoke" depends="compile">
+        <java classname="com.mangaflow.test.UiSmokeTest"
+              classpath="${classes.dir}"
+              fork="true"
+              failonerror="true"/>
+    </target>
+
+</project>

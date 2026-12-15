@@ -1,0 +1,8 @@
+/build/
+/dist/
+/data/
+/.mangaflow/
+/login-details.txt
+*.log
+.idea/
+*.iml
