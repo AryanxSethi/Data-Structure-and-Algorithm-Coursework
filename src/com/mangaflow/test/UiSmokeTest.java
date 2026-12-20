@@ -18,6 +18,7 @@ import com.mangaflow.view.admin.UserFormDialog;
 import com.mangaflow.view.admin.UsersPanel;
 import com.mangaflow.view.components.AvatarLabel;
 import com.mangaflow.view.components.PrimaryButton;
+import com.mangaflow.view.components.StatusBadgeRenderer;
 import com.mangaflow.view.components.WrappingTextArea;
 import com.mangaflow.view.user.MyTasksPanel;
 import com.mangaflow.view.user.UserDashboardPanel;
@@ -27,6 +28,7 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;
@@ -180,6 +182,16 @@ public final class UiSmokeTest {
         if (!button.getMinimumSize().equals(button.getPreferredSize())
                 || button.getPreferredSize().height < button.getFontMetrics(button.getFont()).getHeight()) {
             throw new AssertionError("Button minimum size should preserve the full label height");
+        }
+
+        StatusBadgeRenderer badgeRenderer = new StatusBadgeRenderer();
+        badgeRenderer.getTableCellRendererComponent(table, "Quality Checker", false, false, 0, 0);
+        badgeRenderer.setSize(240, 42);
+        badgeRenderer.doLayout();
+        Component badge = badgeRenderer.getComponent(0);
+        if (badge.getX() != badgeRenderer.getInsets().left) {
+            throw new AssertionError("Status badge should align left inside its table cell: "
+                    + badge.getX() + " vs inset " + badgeRenderer.getInsets().left);
         }
     }
 

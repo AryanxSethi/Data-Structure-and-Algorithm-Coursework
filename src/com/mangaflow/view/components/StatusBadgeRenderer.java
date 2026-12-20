@@ -23,7 +23,7 @@ public class StatusBadgeRenderer extends JPanel implements TableCellRenderer {
         setBorder(BorderFactory.createEmptyBorder(6, 12, 6, 12));
         GridBagConstraints constraints = new GridBagConstraints();
         constraints.anchor = GridBagConstraints.WEST;
-        constraints.weightx = 0;
+        constraints.weightx = 1;
         constraints.weighty = 0;
         add(badge, constraints);
     }
